@@ -44,6 +44,8 @@ fastify.post('/webhooks/github', async (request, reply) => {
 
         const {commits, sender, repository} = request_body;
 
+        if (commits.length ===0 || !sender || !repository) throw Error('push event is missing properties!');
+
         const values = commits.map((commit) => {
             const {id, message, timestamp, url, author} = commit;
             return {
@@ -56,8 +58,6 @@ fastify.post('/webhooks/github', async (request, reply) => {
                 repo: repository.name
             }
         });
-
-        if (values.length === 0) return;
 
         const columns = Object.keys(values[0]);
 
