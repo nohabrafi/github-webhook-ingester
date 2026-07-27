@@ -1,0 +1,20 @@
+{
+  "name": "github_webhook",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "deploy": "rsync -avz --progress --stats --files-from=./rsync-filter.txt ./ portfolio-vps:/root/projects/github_webhook_ingester && npm run restart",
+    "restart": "ssh portfolio-vps 'source ~/.nvm/nvm.sh && cd /root/projects/github_webhook_ingester && npm i && pm2 restart github_webhook_ingester'"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@octokit/webhooks": "^14.2.0",
+    "dotenv": "^17.4.2",
+    "fastify": "^5.10.0",
+    "octokit": "^5.0.5",
+    "pg": "^8.22.0"
+  }
+}
