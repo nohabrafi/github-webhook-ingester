@@ -20,8 +20,6 @@ const webhooks = new Webhooks({
 
 fastify.post('/webhooks/github', async (request, reply) => {
 
-    reply.status(202).send("Accepted");
-
     const signature = request.headers["x-hub-signature-256"] ?? "";
     const request_body = request.body;
     const request_body_string = JSON.stringify(request_body);
@@ -29,9 +27,11 @@ fastify.post('/webhooks/github', async (request, reply) => {
     const sig_equal = await webhooks.verify(request_body_string, signature);
 
     if (!sig_equal) {
-        // reply.status(401).send("Unauthorized");
+        reply.status(401).send("Unauthorized");
         fastify.log.error("Not accepting Github webhook call, signatures do not match.");
     }
+
+    reply.status(202).send("Accepted");
 
     const githubEvent = request.headers["x-github-event"];
 
