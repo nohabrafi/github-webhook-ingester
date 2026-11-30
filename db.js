@@ -27,11 +27,6 @@ export async function queryOne(sql, params) {
     return result.rows[0] ?? null;
 }
 
-export async function connect() {
-    return await pool.connect();
-}
-
-
 export async function insertMany(table, columns, rows) {
     if (rows.length === 0) return;
 
@@ -43,6 +38,5 @@ export async function insertMany(table, columns, rows) {
 
     await query(sql, values);
 }
-
 
 export default pool;
