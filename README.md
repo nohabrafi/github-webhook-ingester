@@ -18,13 +18,6 @@ The data is served by [portfolio-backend](https://github.com/nohabrafi/portfolio
 
 Node.js 22 · Fastify · PostgreSQL (`pg`) · `@octokit/webhooks` · pm2
 
-## Running locally
-
-```bash
-cp .env.example .env   # DATABASE_URL, GITHUB_WEBHOOK_SECRET_TOKEN
-npm install
-node webhook.js        # listens on port 3003
-```
 
 ## GitHub setup
 
