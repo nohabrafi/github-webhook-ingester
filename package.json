@@ -6,7 +6,7 @@
   "main": "webhook.js",
   "scripts": {
     "deploy": "rsync -avz --progress --stats --files-from=./rsync-filter.txt ./ portfolio-vps:/root/projects/github_webhook_ingester && npm run restart",
-    "restart": "ssh portfolio-vps 'source ~/.nvm/nvm.sh && cd /root/projects/github_webhook_ingester && npm i && pm2 restart github_webhook_ingester'"
+    "restart": "ssh portfolio-vps 'source ~/.nvm/nvm.sh && cd /root/projects/github_webhook_ingester && npm ci && pm2 restart github_webhook_ingester'"
   },
   "author": "",
   "license": "MIT",
