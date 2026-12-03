@@ -12,7 +12,6 @@ The data is served by [portfolio-backend](https://github.com/nohabrafi/portfolio
    the shared secret. Requests with an invalid signature get `401`.
 3. For `push` events, the commits are inserted into the `commits` table.
    `ON CONFLICT (sha) DO NOTHING` makes repeated deliveries safe.
-   `ping` events are logged.
 
 ## Tech stack
 
